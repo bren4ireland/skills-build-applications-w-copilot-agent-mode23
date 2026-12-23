@@ -1,14 +1,20 @@
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
 type WorkoutSuggestion = { title: string; focus?: string; minutes?: number; reason: string };
 type WorkoutsResponse = { suggestions: WorkoutSuggestion[] };
+
+function loadWorkouts() {
+  const userEmail = encodeURIComponent('mona@example.com');
+  return getJson<WorkoutsResponse>(`/api/workouts/suggestions/${userEmail}`);
+}
 
 export default function Workouts() {
   return (
     <CapabilityCard<WorkoutsResponse>
       title="Workout suggestions"
       description="Recommend workouts from activity patterns."
-      endpoint={`/api/workouts/suggestions/${encodeURIComponent('mona@example.com')}`}
+      loadData={loadWorkouts}
       emptyMessage="No workout suggestions available."
       hasItems={(data) => data.suggestions.length > 0}
     >
